@@ -1,0 +1,23 @@
+services:
+  fastapi:
+    image: 172.xxx.51.5:5000/object_detection:latest
+    container_name: my-servicey-object-detection
+    restart: always
+    ports:
+      - "17010:17010"
+    environment:
+      - PORT=17010
+      - PYTHONPATH=/my-servicey-service
+
+      # -- Model ----------------------------------------------------------------
+      - ASSETS_PATH=/mnt/assets
+
+      # -- Misc -----------------------------------------------------------------
+      - TZ=Asia/Ho_Chi_Minh
+
+    volumes:
+      # YOLO model assets.
+      - ${ASSETS_HOST_PATH:-D:/Phong7098/ai_assests/assets}:/mnt/assets
+
+    command: >
+      sh -c "uvicorn app_modules.object_detection.main:app --host 0.0.0.0 --port 17010 --reload"

@@ -1,0 +1,26 @@
+services:
+  fastapi:
+    build:
+      context: ../..
+      dockerfile: app_modules/object_detection/Dockerfile
+    container_name: my-servicey-object-detection
+    restart: always
+    environment:
+      - PORT=${PORT:-17010}
+      - PYTHONPATH=/my-servicey-service
+
+      # -- Model ----------------------------------------------------------------
+      # Path tới thư mục assets bên trong container (mount từ host qua volumes bên dưới).
+      - ASSETS_PATH=${ASSETS_PATH:-/mnt/assets}
+
+      # -- Misc -----------------------------------------------------------------
+      - TZ=Asia/Ho_Chi_Minh
+
+    volumes:
+      # Source code mount (dev/hot-reload). Xoá dòng này khi build image chính thức.
+      - ../..:/my-servicey-service
+      # YOLO model assets.
+      - ${ASSETS_HOST_PATH:-D:/Phong7098/ai_assests/assets}:/mnt/assets
+
+    command: >
+      sh -c "uvicorn app_modules.object_detection.main:app --host 0.0.0.0 --port ${PORT:-17010}"

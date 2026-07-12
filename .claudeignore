@@ -1,0 +1,15 @@
+*.pyc
+/assets/yolo-models/
+/assets/test-assets/
+/assets/trashbin/
+camera_stream_runtime/
+.env
+*.tar
+# /poc
+test_output/
+*.pkl
+/poc/analytic_ai_with_model/artifacts/
+/.sonar/
+/.claude
+shared/core/paths.py
+/localdb/

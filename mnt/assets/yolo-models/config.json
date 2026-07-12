@@ -1,0 +1,27 @@
+{
+  "hatbare-model": "/mnt/assets/yolo-models/trained/detection/hatbare/27-sep-2025/best.pt",
+  "hatbare-model2": "/mnt/assets/yolo-models/trained/detection/hatbare/03-dec-2025/best.pt",
+  "hatbare-model3": "/mnt/assets/yolo-models/trained/detection/hatbare/03-feb-2026/best.pt",
+
+  "person-model": "/mnt/assets/yolo-models/trained/detection/person/29-sep-2025/best.pt",
+  "person-model2": "/mnt/assets/yolo-models/trained/detection/person/25-oct-2025/best.pt",
+  "person-model3": "/mnt/assets/yolo-models/trained/detection/person/03-dec-2025/best.pt",
+  "person-model4": "/mnt/assets/yolo-models/trained/detection/person/29-sep-2025/best.pt",
+
+  "hand-model": "/mnt/assets/yolo-models/trained/detection/hand/11-oct-2025-1/best.pt",
+  "hand-model2": "/mnt/assets/yolo-models/trained/detection/hand/11-oct-2025-2/best.pt",
+  "hand-model3": "/mnt/assets/yolo-models/trained/detection/hand/18-oct-2025/best.pt",
+  "hand-model4": "/mnt/assets/yolo-models/trained/detection/hand/29-nov-2025/best.pt",
+  "hand-model5": "/mnt/assets/yolo-models/trained/detection/hand/03-feb-2026/best.pt",
+
+  "yolov8n": "/mnt/assets/yolo-models/base-yolo/yolov8n.pt",
+
+  "mask-v1": "/mnt/assets/yolo-models/trained/detection/mask/13-dec-2025/best.pt",
+  "mask-v2": "/mnt/assets/yolo-models/trained/detection/mask/25-feb-2026/best.pt",
+
+  "pcb-component-v1": "/mnt/assets/yolo-models/trained/detection/pcb/24-dec-2025/best.pt",
+
+  "head-hand": "/mnt/assets/yolo-models/trained/detection/head_hand/2026Feb10/best.pt",
+  "head-hand2": "/mnt/assets/yolo-models/trained/detection/head_hand/2026Feb12/best.pt",
+  "head-hand3": "/mnt/assets/yolo-models/trained/detection/head_hand/2026Feb13/best.pt"
+}

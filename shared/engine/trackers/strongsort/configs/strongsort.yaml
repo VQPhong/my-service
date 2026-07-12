@@ -1,0 +1,10 @@
+strongsort:
+  ecc: false              # disable if your camera is fixed
+  ema_alpha: 0.96         # smoother embeddings for better ID persistence
+  max_age: 60             # keep ID alive longer after occlusion
+  max_dist: 0.3           # more tolerant for feature matching
+  max_iou_dist: 0.75      # allow more position change before re-ID
+  max_unmatched_preds: 0
+  mc_lambda: 0.99         # keep motion prediction strong
+  n_init: 7               # confirm IDs faster
+  nn_budget: 100

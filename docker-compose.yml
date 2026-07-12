@@ -1,0 +1,42 @@
+services:
+  ocr-multi:
+    build:
+      context: ..
+      dockerfile: my-servicey-service/Dockerfile
+    image: 172.xxx.51.5:5000/ocr-multi:1
+    container_name: ocr-multi
+    restart: unless-stopped
+    ports:
+      - "${PORT_UNIFIED:-1113}:8000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+      - "test.robotech.vn:172.xxx.49.116"
+    env_file:
+      - .env
+    environment:
+      - OCR_MAX_WORKERS_TRANSLATE=${OCR_MAX_WORKERS_TRANSLATE:-2}
+      - OCR_MAX_WORKERS_BOM=${OCR_MAX_WORKERS_BOM:-2}
+      - OCR_MAX_WORKERS_BILL=${OCR_MAX_WORKERS_BILL:-1}
+    volumes:
+      # Persist OCR results across restarts
+      - ocr-results:/app/app/results
+    healthcheck:
+      test: ["CMD", "python", "-c", "import httpx; httpx.get('http://localhost:8000/health', timeout=5).raise_for_status()"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
+    deploy:
+      resources:
+        limits:
+          memory: ${DOCKER_MEMORY_LIMIT:-10G}
+        reservations:
+          memory: ${DOCKER_MEMORY_RESERVE:-4G}
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+volumes:
+  ocr-results:
+    name: 10113-ocr-results

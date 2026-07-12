@@ -1,0 +1,20 @@
+# Core
+fastapi==0.116.1
+uvicorn==0.34.0
+python-multipart==0.0.20
+pydantic==2.11.5
+
+# Database
+pyodbc==5.2.0
+
+# Vision & Detection
+numpy==1.26.4
+opencv-python-headless==4.10.0.84
+ultralytics==8.3.128
+
+# Tracker dependencies
+easydict==1.13
+lap==0.5.12
+filterpy==1.4.5
+# deep-sort-realtime không dùng trong ppe_camera (chỉ dùng OC-SORT).
+# Import đã được lazy-load trong object_tracking.py → an toàn để bỏ khỏi image này.

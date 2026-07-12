@@ -1,0 +1,68 @@
+# Python
+*.pyc
+__pycache__/
+
+# Virtual environments
+venv/
+.venv/
+
+# Environment (secrets)
+.env
+.env.*
+
+# IDE
+.vscode/
+.idea/
+.vs/
+*.vsidx
+slnx.sqlite
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Assets
+/assets/yolo-models/
+/assets/test-assets/
+/assets/trashbin/
+
+# Runtime / output
+camera_stream_runtime/
+instance/
+imgs/
+logs/
+results/
+app/results/
+test_output/
+
+# Archives
+*.tar
+*.tar.gz
+
+# PaddleOCR model cache
+inference/
+
+# Tests — manual tests are not for CI/CD (see CLAUDE.md)
+tests/manual_tests/
+
+# Misc
+/poc
+/.sonar
+results/bom_extractor/
+instance
+.claude/settings.local.json
+/.vs/*
+*.faiss
+/assets/venv312
+assets/venv312.zip
+
+.vs/rorzy-service/FileContentIndex/b171ed49-bd6e-415e-bb71-8d4af4dfed0c.vsidx
+.vs/rorzy-service/FileContentIndex/f3bef18a-5394-49d6-bf07-279e5448b07b.vsidx
+.vs/slnx.sqlite
+localdb/sqlite/zone_monitor.db
+
+# Visual Studio
+CopilotIndices/
+FileContentIndex/
+/.vs
+/skill_docs/plans_do_not_read/

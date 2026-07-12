@@ -1,0 +1,20 @@
+services:
+  fastapi:
+    build:
+      context: ../../
+      dockerfile: app_modules/internal_chatbot/Dockerfile
+    environment:
+      - PORT=17006
+      - SECRET_KEY=${SECRET_KEY}
+      - APP_ENV=production
+      - DATABASE_URL=${DATABASE_URL}
+    container_name: my-servicey-internal-chatbot
+    restart: always
+    ports:
+      - "5004:17006"
+
+    volumes:
+      - ../../:/my-servicey-service
+    command: >
+      sh -c "echo 'Starting internal chatbot...' &&
+             uvicorn app_modules.internal_chatbot.main:app --host 0.0.0.0 --port 17006 --reload"

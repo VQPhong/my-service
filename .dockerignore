@@ -1,0 +1,12 @@
+venv/
+__pycache__/
+*.pyc
+*.pyo
+imgs/
+assets/
+camera_stream_runtime/
+app/results/
+.env
+.env.example
+*.md
+.git/

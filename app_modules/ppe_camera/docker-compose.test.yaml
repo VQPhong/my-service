@@ -1,0 +1,41 @@
+services:
+  fastapi:
+    image: 172.xxx.49.116:5000/ppe_camera-fastapi:latest
+    container_name: ppe-camera
+    restart: always
+    ports:
+      # HOST_PORT:CONTAINER_PORT
+      # Thiết bị ngoài giao tiếp qua 5001; container nghe tại 17003.
+      - "5001:17003"
+    environment:
+      - PORT=17003
+      - APP_ENV=production
+
+      # -- Paths ----------------------------------------------------------------
+      - DATA_ROOT=/data/runtime
+      # UNC path để C# đọc ảnh qua network share. Format: \\<IP>\<share_name>
+      # Thay <share_name> bằng tên share thực tế trên máy 172.xxx.51.5.
+      - DATA_ROOT_HOST=\\172.xxx.51.5\d\phong7098\camera-ai\runtime
+
+      # -- Model ----------------------------------------------------------------
+      - ASSETS_PATH=/mnt/assets
+      - MODEL_PATH=/mnt/assets/yolo-models/trained/detection/pcb/24-dec-2025/best.pt
+
+      # -- Misc -----------------------------------------------------------------
+      - TZ=Asia/Ho_Chi_Minh
+      - PROJ_DEBUG=0
+      - CAMERA_ID="0B43BB24-2565-4BAC-95A9-174F01E5B675"
+      - PPE_SKIP_HAND_RAISE=0
+      - PPE_FRAME_INTERVAL_SEC=0.1
+      - PPE_ALERT_ENABLED=1
+      - PPE_ALERT_API_BASE_URL=https://test.robotech.vn:12304/
+      - PPE_ALERT_SSL_VERIFY=0
+
+    volumes:
+      - D:/Phong7098/camera-ai/runtime:/data/runtime
+      - D:/Phong7098/ai_assests/assets:/mnt/assets
+
+    command: >
+      sh -c "echo 'Waiting for DB...' &&
+             sleep 3 &&
+             uvicorn app_modules.ppe_camera.main:app --host 0.0.0.0 --port 17003"

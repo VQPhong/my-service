@@ -1,0 +1,33 @@
+services:
+  fastapi:
+    build:
+      context: ../../
+      dockerfile: app_modules/qdrant_ingestor/Dockerfile
+    environment:
+      - PORT=17010
+      - SECRET_KEY=${SECRET_KEY}
+      - APP_ENV=production
+      - QDRANT_URL=${QDRANT_URL:-http://localhost:6333}
+      - QDRANT_API_KEY=${QDRANT_API_KEY:-}
+      - QDRANT_COLLECTION=${QDRANT_COLLECTION:-my-servicey_docs}
+      - QDRANT_VECTOR_SIZE=${QDRANT_VECTOR_SIZE:-2560}
+      - QDRANT_EMBED_MODEL=${QDRANT_EMBED_MODEL:-qwen3-embedding:4b}
+      - QDRANT_OLLAMA_URL=${QDRANT_OLLAMA_URL:-http://localhost:11434}
+      - FALKOR_HOST=${FALKOR_HOST:-localhost}
+      - FALKOR_PORT=${FALKOR_PORT:-6379}
+      - FALKOR_PASSWORD=${FALKOR_PASSWORD:-}
+      - FALKOR_GRAPH_NAME=${FALKOR_GRAPH_NAME:-my-servicey_graph}
+      - POSTGRES_HOST=${POSTGRES_HOST:-localhost}
+      - POSTGRES_PORT=${POSTGRES_PORT:-5432}
+      - POSTGRES_USER=${POSTGRES_USER:-postgres}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-}
+      - POSTGRES_DB=${POSTGRES_DB:-ingestor}
+    container_name: my-servicey-qdrant-ingestor
+    restart: always
+    ports:
+      - "8010:17010"
+    volumes:
+      - ../../:/my-servicey-service
+    command: >
+      sh -c "echo 'Starting qdrant ingestor...' &&
+             uvicorn app_modules.qdrant_ingestor.main:app --host 0.0.0.0 --port 17010 --reload"

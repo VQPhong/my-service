@@ -1,0 +1,30 @@
+services:
+  fastapi:
+    image: 172.xxx.51.5:5000/my-servicey-service:latest
+    environment:
+      - PORT=17010
+      - SECRET_KEY=${SECRET_KEY}
+      - APP_ENV=production
+      - PYTHONPATH=/my-servicey-service
+      - QDRANT_URL=http://172.xxx.51.5:8001
+      - QDRANT_API_KEY=namoccho123abc
+      - QDRANT_COLLECTION=my-servicey_docs
+      - QDRANT_VECTOR_SIZE=2560
+      - QDRANT_EMBED_MODEL=qwen3-embedding:4b
+      - QDRANT_OLLAMA_URL=http://172.xxx.51.5:11434
+      - FALKOR_HOST=172.xxx.51.5
+      - FALKOR_PORT=8004
+      - FALKOR_PASSWORD=namoccho123abc
+      - FALKOR_GRAPH_NAME=my-servicey_graph
+      - POSTGRES_HOST=172.xxx.51.5
+      - POSTGRES_PORT=8003
+      - POSTGRES_USER=postgre_admin
+      - POSTGRES_PASSWORD=namoccho123abc
+      - POSTGRES_DB=rrc_machine_learning
+    container_name: my-servicey-qdrant-ingestor
+    restart: always
+    ports:
+      - "8010:17010"
+    command: >
+      sh -c "echo 'Starting qdrant ingestor...' &&
+             uvicorn app_modules.qdrant_ingestor.main:app --host 0.0.0.0 --port 17010 --reload"

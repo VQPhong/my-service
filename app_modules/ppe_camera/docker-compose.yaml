@@ -1,0 +1,55 @@
+services:
+  fastapi:
+    build:
+      context: ../..
+      dockerfile: app_modules/ppe_camera/Dockerfile
+    container_name: ppe-camera
+    network_mode: host
+    restart: always
+    environment:
+      - PORT=${PORT:-17003}
+      - APP_ENV=production
+
+      # -- Paths ----------------------------------------------------------------
+      - DATA_ROOT=/data/runtime
+      # UNC path để máy remote (C# site) đọc ảnh qua network share.
+      # Ví dụ: DATA_ROOT_HOST=\\192.xxx.1.10\my-servicey-data\camera_stream_runtime
+      - DATA_ROOT_HOST=${DATA_ROOT_HOST:-}
+
+      # -- Model ----------------------------------------------------------------
+      # Path tới file .pt bên trong container (mount từ host qua volumes bên dưới).
+      - ASSETS_PATH=${ASSETS_PATH:-/mnt/assets}
+      - MODEL_PATH=${MODEL_PATH:-/mnt/assets/yolo-models/trained/detection/pcb/24-dec-2025/best.pt}
+
+      # -- Misc -----------------------------------------------------------------
+      - TZ=Asia/Ho_Chi_Minh
+      - PROJ_DEBUG=${PROJ_DEBUG:-0}
+      # Lọc camera theo ID cụ thể (để trống = chạy tất cả camera active từ DB).
+      - CAMERA_ID=${CAMERA_ID:-}
+      # Bỏ qua điều kiện giơ tay khi đánh giá PPE. 1 = bỏ qua, 0 = bắt buộc giơ tay.
+      - PPE_SKIP_HAND_RAISE=${PPE_SKIP_HAND_RAISE:-0}
+
+      # -- Frame sampling -------------------------------------------------------
+      # Khoảng cách tối thiểu giữa 2 frame được lưu/infer (giây). 0.25 = 4fps.
+      - PPE_FRAME_INTERVAL_SEC=${PPE_FRAME_INTERVAL_SEC:-0.25}
+
+      # -- Alert ----------------------------------------------------------------
+      # PPE_ALERT_ENABLED: đặt 0 để tắt hoàn toàn, mặc định bật (1).
+      - PPE_ALERT_ENABLED=${PPE_ALERT_ENABLED:-1}
+      # URL của site C# nhận alert. Để trống = chỉ log console, không gọi API.
+      - PPE_ALERT_API_BASE_URL=${PPE_ALERT_API_BASE_URL:-}
+      # 1 = xác thực SSL, 0 = bỏ qua (dùng khi site C# dùng self-signed cert).
+      - PPE_ALERT_SSL_VERIFY=${PPE_ALERT_SSL_VERIFY:-0}
+
+    volumes:
+      # Source code mount (dev/hot-reload). Xoá dòng này khi build image chính thức.
+      - ../..:/my-servicey-service
+      # Runtime data: ảnh capture, session output.
+      - ${DATA_ROOT_PATH:-D:/Phong7098/camera-ai/runtime}:/data/runtime
+      # YOLO model assets.
+      - ${ASSETS_HOST_PATH:-D:/Phong7098/ai_assests/assets}:/mnt/assets
+
+    command: >
+      sh -c "echo 'Waiting for DB...' &&
+             sleep 3 &&
+             uvicorn app_modules.ppe_camera.main:app --host 0.0.0.0 --port ${PORT:-17003}"
